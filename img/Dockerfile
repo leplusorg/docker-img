@@ -17,7 +17,7 @@ RUN apk upgrade --no-cache \
     curl=8.23.0-r0 \
     exiftool=13.55-r0 \
     git=2.54.1-r0 \
-    imagemagick=7.1.2.35-r0 \
+    imagemagick=7.1.2.36-r0 \
     optipng=7.9.1-r1 \
     py3-pip=26.1.2-r1 \
     python3=3.14.10-r2 \
