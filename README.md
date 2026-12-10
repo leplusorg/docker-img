@@ -6,7 +6,7 @@ Multi-platform Docker container with utilities to process images (`imagemagick`,
 [![Docker Build](https://github.com/leplusorg/docker-img/workflows/Docker/badge.svg)](https://github.com/leplusorg/docker-img/actions?query=workflow:"Docker")
 [![Docker Stars](https://img.shields.io/docker/stars/leplusorg/img)](https://hub.docker.com/r/leplusorg/img)
 [![Docker Pulls](https://img.shields.io/docker/pulls/leplusorg/img)](https://hub.docker.com/r/leplusorg/img)
-[![Docker Version](https://img.shields.io/docker/v/leplusorg/img?sort=semver)](https://hub.docker.com/r/leplusorg/img)
+[![Docker Version](https://img.shields.io/github/v/release/leplusorg/docker-img?sort=semver)](https://hub.docker.com/r/leplusorg/img)
 [![OpenSSF Best Practices](https://bestpractices.coreinfrastructure.org/projects/10073/badge)](https://bestpractices.coreinfrastructure.org/projects/10073)
 [![OpenSSF Scorecard](https://api.securityscorecards.dev/projects/github.com/leplusorg/docker-img/badge)](https://securityscorecards.dev/viewer/?uri=github.com/leplusorg/docker-img)
 
