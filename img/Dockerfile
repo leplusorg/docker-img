@@ -15,7 +15,7 @@ RUN apk upgrade --no-cache \
     && apk add --no-cache \
     coreutils=9.11-r3 \
     curl=8.24.0-r0 \
-    exiftool=13.55-r0 \
+    exiftool=13.68-r0 \
     git=2.54.1-r0 \
     imagemagick=7.1.2.37-r0 \
     optipng=7.9.1-r1 \
