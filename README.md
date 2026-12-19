@@ -81,7 +81,7 @@ jobs:
           # could read it from the mounted workspace.
           persist-credentials: false
       - name: Create a thumbnail
-        uses: leplusorg/docker-img@v3.25.0
+        uses: leplusorg/docker-img@901101a3873d13998a18e6a7c884fa7892fad855 # v3.25.0
         with:
           args: magick input.png -resize 200x200 output.png
 ```
@@ -102,7 +102,7 @@ its output, enable it explicitly:
 
 ```yaml
 - name: Create a thumbnail
-  uses: leplusorg/docker-img@v3.25.0
+  uses: leplusorg/docker-img@901101a3873d13998a18e6a7c884fa7892fad855 # v3.25.0
   with:
     network: default
     args: magick input.png -resize 200x200 output.png
@@ -130,10 +130,11 @@ The action runs the `leplusorg/img` image matching the release you pin it to:
 reads the version from its own code (the base image version in
 [`img/Dockerfile`](img/Dockerfile), which is also what names each release), so
 pinning to the release's full commit SHA works the same way and is the safest
-option, since a SHA cannot be moved like a tag can:
+option, since a SHA cannot be moved like a tag can. That is the form the
+examples above use:
 
 ```yaml
-- uses: leplusorg/docker-img@<full commit SHA of the release> # v3.25.0
+- uses: leplusorg/docker-img@901101a3873d13998a18e6a7c884fa7892fad855 # v3.25.0
 ```
 
 Because the image version, the GitHub release and the Git tag are always the
