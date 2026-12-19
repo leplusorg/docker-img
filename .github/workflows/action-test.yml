@@ -39,3 +39,30 @@ jobs:
         with:
           # With "--network none" the routing table is empty (header only).
           args: test "$(wc -l < /proc/net/route)" -eq 1
+
+  published-action-test:
+    name: Test the published GitHub Action
+    runs-on: ubuntu-latest
+    permissions:
+      # Required to clone the repo so the action has files to work on.
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Run a command with the published action
+        uses: leplusorg/docker-img@v3.25.0
+        with:
+          args: "magick -size 10x10 xc:red output.png"
+      - name: Check that the output was produced
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          test -s output.png
+      - name: Check that the container has no network by default
+        uses: leplusorg/docker-img@v3.25.0
+        with:
+          # With "--network none" the routing table is empty (header only).
+          args: test "$(wc -l < /proc/net/route)" -eq 1
