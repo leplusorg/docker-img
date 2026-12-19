@@ -1,6 +1,8 @@
 # Images
 
-Multi-platform Docker container with utilities to process images (`imagemagick`, `exiftool`, `optipng`...).
+Multi-platform Docker image and GitHub Action with utilities to process and convert images and their EXIF metadata (`imagemagick`, `exiftool`, `optipng`...).
+
+Use it as a [GitHub Action](#use-as-a-github-action) or as a [Docker image](https://hub.docker.com/r/leplusorg/img).
 
 [![Dockerfile](https://img.shields.io/badge/GitHub-Dockerfile-blue)](img/Dockerfile)
 [![Docker Build](https://github.com/leplusorg/docker-img/actions/workflows/docker-build-push.yml/badge.svg?branch=main)](https://github.com/leplusorg/docker-img/actions?query=workflow:"Docker"+branch:main)
