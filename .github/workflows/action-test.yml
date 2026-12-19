@@ -1,0 +1,41 @@
+---
+name: Action Test
+
+on:
+  push:
+  pull_request:
+  release:
+    types: [published]
+  schedule:
+    - cron: "0 0 * * 0"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  action-test:
+    name: Test the GitHub Action
+    runs-on: ubuntu-latest
+    permissions:
+      # Required to clone the repo so the local action can be used.
+      contents: read
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - name: Run a command with the action
+        uses: $/
+        with:
+          args: "magick -size 10x10 xc:red output.png"
+      - name: Check that the output was produced
+        shell: bash
+        run: |
+          set -euo pipefail
+          IFS=$'\n\t'
+          test -s output.png
+      - name: Check that the container has no network by default
+        uses: $/
+        with:
+          # With "--network none" the routing table is empty (header only).
+          args: test "$(wc -l < /proc/net/route)" -eq 1

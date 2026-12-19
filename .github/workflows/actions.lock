@@ -3,6 +3,8 @@
 # Docs: https://gh.io/actions-lockfile
 version: 'v0.0.3'
 workflows:
+    '.github/workflows/action-test.yml':
+        - 'actions/checkout@v7.0.1'
     '.github/workflows/apk-check-versions.yml':
         - 'actions/checkout@v7.0.1'
     '.github/workflows/automerge.yml': []
@@ -20,14 +22,6 @@ workflows:
     '.github/workflows/docker-build-push.yml':
         - 'actions/checkout@v7.0.1'
         - 'actions/github-script@v9.0.0'
-        - 'docker/build-push-action@v7.4.0'
-        - 'docker/login-action@v4.8.0'
-        - 'docker/metadata-action@v6.2.0'
-        - 'docker/setup-buildx-action@v4.4.1'
-        - 'docker/setup-qemu-action@v4.4.0'
-        - 'sigstore/cosign-installer@v4.1.4'
-    '.github/workflows/docker-release.yml':
-        - 'actions/checkout@v7.0.1'
         - 'docker/build-push-action@v7.4.0'
         - 'docker/login-action@v4.8.0'
         - 'docker/metadata-action@v6.2.0'
