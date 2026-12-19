@@ -12,12 +12,21 @@ ARG USER_GECOS=Default
 SHELL ["/bin/ash", "-euo", "pipefail", "-c"]
 
 RUN apk upgrade --no-cache \
+    # FIXME @TL workaround for amd64 vs arm64 versions: the Alpine aarch64
+    # index lags behind x86_64, so the two architectures need different
+    # versions. Each pin is kept as a literal package=version so that the
+    # version check still sees it. Collapse back to a single pin in the list
+    # below once imagemagick 7.1.2.38-r0 is available for aarch64 too.
+    && if [ "$(\uname -m)" = 'aarch64' ]; then \
+      apk add --no-cache imagemagick=7.1.2.37-r0 ; \
+    else \
+      apk add --no-cache imagemagick=7.1.2.38-r0 ; \
+    fi \
     && apk add --no-cache \
     coreutils=9.11-r3 \
     curl=8.24.0-r0 \
     exiftool=13.68-r0 \
     git=2.56.1-r0 \
-    imagemagick=7.1.2.37-r0 \
     optipng=7.9.1-r1 \
     py3-pip=26.2.1-r1 \
     python3=3.14.11-r0 \
