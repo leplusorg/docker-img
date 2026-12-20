@@ -72,8 +72,8 @@ jobs:
     # trusted main branch, which is the only place the write, id-token and
     # registry credentials are exposed.
     #
-    # When the base image version changes (a new release), the *same* build
-    # that is published here is also tagged with the semantic-version tags and
+    # When the VERSION file changes (a new release), the *same* build that is
+    # published here is also tagged with the calendar-version tags and
     # `latest`, and only then is the matching GitHub release created. That way
     # the released image is exactly the artifact that was built and tested,
     # and the Docker Hub version already exists by the time the GitHub release
@@ -107,13 +107,28 @@ jobs:
         run: |
           set -euo pipefail
           IFS=$'\n\t'
-          VERSION="$(\grep "${IMAGE}/Dockerfile" -e '^FROM' | \head -n 1 | \sed -e 's/@.*$//; s/^.*://;')"
-          if [[ "${VERSION}" =~ ^[0-9]+\.[0-9]+\.[0-9]+$ ]] ; then
-            {
-              echo "VERSION=${VERSION}"
-              echo "MAJOR=${VERSION%%.*}"
-              echo "MAJOR_MINOR=${VERSION%.*}"
-            } >> "${GITHUB_ENV}"
+          # The release version is the content of the VERSION file: a calendar
+          # version (YYYY.M.PATCH) bumped every month by version-bump.yml, so
+          # that the package updates merged since the last release reach users
+          # even though the base image version rarely changes. MAJOR and
+          # MAJOR_MINOR are therefore the year and the year.month.
+          VERSION="$(\cat VERSION)"
+          if [[ "${VERSION}" =~ ^([0-9]{4})\.([0-9]{1,2})\.[0-9]+$ ]] ; then
+            YEAR="${BASH_REMATCH[1]}"
+            MONTH="${BASH_REMATCH[2]}"
+            NOW="$(\date -u +%Y%m)"
+            # Never publish a version before the month it is named after, so a
+            # bump merged ahead of time waits for its month instead of
+            # releasing early.
+            if [ "$((10#${YEAR} * 12 + 10#${MONTH}))" -le "$((10#${NOW:0:4} * 12 + 10#${NOW:4:2}))" ] ; then
+              {
+                echo "VERSION=${VERSION}"
+                echo "MAJOR=${VERSION%%.*}"
+                echo "MAJOR_MINOR=${VERSION%.*}"
+              } >> "${GITHUB_ENV}"
+            else
+              echo "::notice::Version ${VERSION} is not due before ${YEAR}-${MONTH}, no release yet."
+            fi
           fi
       - name: Check if release is new
         if: env.VERSION != ''
@@ -145,9 +160,9 @@ jobs:
         id: meta
         with:
           images: ${{ github.repository_owner }}/${{ env.IMAGE }}
-          # On a new base-image version the semantic-version tags and `latest`
-          # are added to this very build, so the released image is the tested
-          # one (no separate rebuild on the release event).
+          # On a new version the calendar-version tags and `latest` are added
+          # to this very build, so the released image is the tested one (no
+          # separate rebuild on the release event).
           tags: |
             type=schedule
             type=ref,event=branch

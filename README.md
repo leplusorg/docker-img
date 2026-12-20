@@ -126,12 +126,11 @@ can keep the token out of reach in either of these ways:
 ### Choosing the version
 
 The action runs the `leplusorg/img` image matching the release you pin it to:
-`leplusorg/docker-img@v3.25.0` runs image `leplusorg/img:3.25.0`. The action
-reads the version from its own code (the base image version in
-[`img/Dockerfile`](img/Dockerfile), which is also what names each release), so
-pinning to the release's full commit SHA works the same way and is the safest
-option, since a SHA cannot be moved like a tag can. That is the form the
-examples above use:
+`leplusorg/docker-img@v2027.1.0` runs image `leplusorg/img:2027.1.0`. The
+action reads the version from its own code (the [`VERSION`](VERSION) file,
+which is also what names each release), so pinning to the release's full commit
+SHA works the same way and is the safest option, since a SHA cannot be moved
+like a tag can. That is the form the examples above use:
 
 ```yaml
 - uses: leplusorg/docker-img@901101a3873d13998a18e6a7c884fa7892fad855 # v3.25.0
@@ -142,19 +141,25 @@ same value, pinning the action gives you a reproducible tool set without any
 extra configuration, and Dependabot or Renovate can update the pin (using the
 trailing `# v3.25.0` comment) with nothing else to keep in sync.
 
+Versions are calendar versions, `YYYY.M.PATCH`: the image is released every
+month with the package updates merged since the previous release, and the patch
+number is only increased when a second release is needed in the same month.
+Each release also moves the shorter `2027.1` and `2027` tags and `latest`,
+which are convenient but not reproducible, so pin the full version.
+
 A commit that is not a release (for example a branch, or `@main`) runs the
-image named by its own `img/Dockerfile`, which is normally the latest release
-before it. If that version has not been released yet (for example on a pull
-request that bumps the base image), the action logs a warning and uses the
-`latest` image instead. You can always select a specific tag explicitly with
-the `version` input.
+image named by its own `VERSION` file, which is normally the latest release
+before it. If that version has not been released yet (for example on the pull
+request that bumps `VERSION`), the action logs a warning and uses the `latest`
+image instead. You can always select a specific tag explicitly with the
+`version` input.
 
 ### Inputs
 
 | Input     | Required | Default        | Description                                                                                                        |
 | --------- | -------- | -------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `args`    | yes      |                | Command to run inside the container. Interpreted by `/bin/sh`, so pipes, redirects and multiple commands work.     |
-| `version` | no       | pinned release | Tag of the `leplusorg/img` image to run, e.g. `3.25.0`.                                                            |
+| `version` | no       | pinned release | Tag of the `leplusorg/img` image to run, e.g. `2027.1.0`.                                                          |
 | `workdir` | no       | `.`            | Directory, relative to the workspace, in which to run the command.                                                 |
 | `network` | no       | `none`         | Docker network mode. Set to `default` if the command needs network access (see [Network access](#network-access)). |
 
@@ -163,8 +168,8 @@ the `version` input.
 This action is designed to minimise supply-chain risk for its users:
 
 - It runs a **released, version-tagged** image of `leplusorg/img`. A full
-  version tag such as `3.25.0` only ever points at the single build that was
-  published for that release, so pinning the action to `@v3.25.0` gives you a
+  version tag such as `2027.1.0` only ever points at the single build that was
+  published for that release, so pinning the action to `@v2027.1.0` gives you a
   stable, reproducible image.
 - The `args` input is passed to the container through an environment variable
   and is **never interpolated into the runner's shell**, so it cannot inject
