@@ -18,7 +18,7 @@ RUN apk upgrade --no-cache \
     # version check still sees it. Collapse back to a single pin in the list
     # below once imagemagick 7.1.2.38-r0 is available for aarch64 too.
     && if [ "$(\uname -m)" = 'aarch64' ]; then \
-      apk add --no-cache imagemagick=7.1.2.37-r0 ; \
+      apk add --no-cache imagemagick=7.1.2.38-r0 ; \
     else \
       apk add --no-cache imagemagick=7.1.2.38-r0 ; \
     fi \
