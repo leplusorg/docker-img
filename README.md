@@ -196,6 +196,26 @@ The action uses Docker and therefore requires a Linux runner (for example
 `ubuntu-latest`) with Docker available, which is the case for GitHub-hosted
 Linux runners.
 
+## Release schedule
+
+A new version is released automatically every month, on the third Tuesday. At
+14:21 UTC that day, a workflow opens a pull request that bumps the
+[`VERSION`](VERSION) file to `YYYY.M.0` for the current month, and the pull
+request merges itself once the required checks pass. The build of the merge
+commit then publishes the image as `YYYY.M.0`, moves the `YYYY.M`, `YYYY` and
+`latest` tags to it, and creates the `vYYYY.M.0` GitHub release. So the
+release normally comes out the same day, later only if a check fails and has
+to be fixed first.
+
+Additional releases in the same month (`YYYY.M.1` and so on) are only made by
+hand, when a fix cannot wait for the next monthly release.
+
+Between releases, the `main` tag is rebuilt on every change to the `main`
+branch and every Sunday (scheduled at 00:21 UTC, although GitHub may start it
+later), so that it picks up the latest package updates. The weekly rebuild is
+also tagged `nightly`. Both are moving tags, not releases, so they are not
+recommended for pinning.
+
 ## Software Bill of Materials (SBOM)
 
 To get the SBOM for the latest image (in SPDX JSON format), use the
